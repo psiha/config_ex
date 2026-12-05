@@ -36,6 +36,13 @@
 #   define BOOST_CC_REG __vectorcall
 #endif
 
+// ARM64 and ARM64EC have a single calling convention: __vectorcall and __fastcall are not
+// supported there (ARM64EC rejects __vectorcall with error C1908).
+#if defined( _M_ARM64EC ) || defined( _M_ARM64 ) || defined( _M_ARM )
+#   undef  BOOST_CC_REG
+#   define BOOST_CC_REG
+#endif
+
 #define BOOST_NOTHROW_LITE __declspec( nothrow )
 
 #define BOOST_NOVTABLE __declspec( novtable )
