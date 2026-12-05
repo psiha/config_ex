@@ -46,7 +46,7 @@
 #endif // __i386__
 
 #ifdef __x86_64__
-#ifdef _WIN32
+#if defined( _WIN32 ) && !defined( _M_ARM64EC ) // ARM64EC (clang-cl) defines __x86_64__ but has no SysV ABI
 #   define BOOST_CC_FASTCALL __attribute__(( sysv_abi ))
 #   define BOOST_CC_REG_ABI  __attribute__(( sysv_abi ))
 #endif // Windows
