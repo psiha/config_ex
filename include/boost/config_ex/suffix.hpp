@@ -15,6 +15,19 @@
 ///
 ////////////////////////////////////////////////////////////////////////////////
 
+// The macros below fill in what the compiler part, which config_ex.hpp includes
+// before this file, did not define. Without that part an empty or a weaker
+// definition silently takes its place.
+//
+// Not "#pragma once": the check has to see every inclusion, also a direct one
+// after config_ex.hpp.
+#ifndef BOOST_CONFIG_EX_INCLUDING_SUFFIX
+#   error "boost/config_ex/suffix.hpp cannot be included directly: include <boost/config_ex.hpp>"
+#endif
+
+#ifndef BOOST_CONFIG_EX_SUFFIX_HPP
+#define BOOST_CONFIG_EX_SUFFIX_HPP
+
 #ifndef BOOST_ASSUME_UNCHECKED
 #   ifdef BOOST_UNREACHABLE_UNCHECKED
 #		define BOOST_ASSUME_UNCHECKED( condition ) do { if ( !( condition ) ) BOOST_UNREACHABLE_UNCHECKED(); } while ( 0 )
@@ -125,3 +138,5 @@
 #ifndef BOOST_NOTHROW_LITE
 #   define BOOST_NOTHROW_LITE BOOST_NOEXCEPT_OR_NOTHROW
 #endif // BOOST_NOTHROW_LITE
+
+#endif // BOOST_CONFIG_EX_SUFFIX_HPP

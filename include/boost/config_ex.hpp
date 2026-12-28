@@ -31,4 +31,6 @@
 #  include BOOST_COMPILER_CONFIG_EX
 #endif
 
+#define BOOST_CONFIG_EX_INCLUDING_SUFFIX
 #include <boost/config_ex/suffix.hpp>
+#undef BOOST_CONFIG_EX_INCLUDING_SUFFIX
